@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laly y Ui, Ui y Laly</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #e9f7ef;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #a8e6cf, #dcedc1);
+      color: #355c7d;
+    }
+
+    h1 {
+      font-size: 2.2em;
+      margin-bottom: 10px;
+    }
+
+    p.subtitle {
+      font-size: 1.1em;
+      color: #555;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      margin: 40px auto;
+      max-width: 700px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 100%;
+      background-color: #a8e6cf;
+    }
+
+    .event {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 85%;
+      margin: 20px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s ease;
+    }
+
+    .event.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .event img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    .event h2 {
+      color: #355c7d;
+      font-size: 1.4em;
+      margin-bottom: 8px;
+    }
+
+    .event p {
+      font-size: 1em;
+      color: #555;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #777;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8em; }
+      .event { width: 90%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Laly y Ui, Ui y Laly</h1>
+    <p class="subtitle">El inicio de una gran historia💚</p>
+  </header>
+
+  <section class="timeline">
+    <div class="event">
+      <img src="images/helado.jpeg" alt="Helado juntos">
+      <h2>El día del helado </h2>
+      <p>No se que fue mas iconico que el helado se me cayera o ver tu hermosa sonrisa, no es foto del dia pero es la mas cercana :c</p>
+    </div>
+
+    <div class="event">
+      <img src="images/amores.jpeg" alt="Cineteca Amores Perros">
+      <h2>Amores Perros en la Cineteca</h2>
+      <p>Un peliculon y mi persona favorita es la mezcla perfecta.</p>
+    </div>
+
+    <div class="event">
+      <img src="images/fideos.jpeg" alt="Comiendo fideos chinos">
+      <h2>fideos chinos </h2>
+      <p>El día que comí tranquilo contigo, sin miedo. Solo nosotros y un plato de fideos.</p>
+    </div>
+
+    <div class="event">
+      <img src="images/parque.jpeg" alt="Parque Te amo">
+      <h2>El primer 'te amo' </h2>
+      <p>Bajo el cielo del parque, entre risas y dibujos, me dijiste las palabras más lindas del mundo.</p>
+    </div>
+
+    <div class="event">
+      <img src="images/cu.jpeg" alt="Ciudad Universitaria">
+      <h2>Ciudad Universitaria </h2>
+      <p>Caminar contigo entre los pasillos de tu uni, sintiendo que todo era parte de una historia nueva.</p>
+    </div>
+
+    <div class="event">
+      <img src="images/familia.jpeg" alt="Sueltense de la mano">
+      <h2>“Nuestra primera salida en familia” </h2>
+      <p>Nunca voy a olvidar este dia me hizo muy feliz conocer a tu mamá y tu hermano ademas de la pregunta tan iconica que hizo.</p>
+    </div>
+
+    <div class="event">
+      <img src="images/concierto.jpeg" alt="La combi de la loma">
+      <h2>Nuestro Primer concierto juntos </h2>
+      <p>mezclar las dos cosas que mas amo en este mundo fue magico y chistoso ver como un hombre se subia a un arbol?</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Hecho con amor por Ui 💚</p>
+    <p>Este es el inicio de una gran historia gracias por el primer mes</p>
+  </footer>
+
+  <script>
+    const events = document.querySelectorAll('.event');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.3 });
+
+    events.forEach(event => observer.observe(event));
+  </script>
+</body>
+</html>
